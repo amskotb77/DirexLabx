@@ -425,7 +425,6 @@
   .ads-carousel{ max-width:48rem; margin-inline:auto; }
 
   /* ---------- Shopify results carousel ---------- */
-  .shopify-carousel{ max-width:48rem; margin-inline:auto; }
   .shopify-wrap{ position:relative; }
   .shopify-slide{
     position:absolute; inset:0; opacity:0; transform:translateX(24px); pointer-events:none;
@@ -512,7 +511,7 @@
   .latest-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem 2rem; margin-bottom:2rem; }
   .latest-head h2{ font-size:clamp(2.1rem,5.5vw,4rem); max-width:46rem; }
   .latest{ overflow:hidden; margin-inline:calc(50% - 50vw); }
-  .latest-track{ display:flex; width:max-content; animation:marquee 64s linear infinite; }
+  .latest-track{ display:flex; width:max-content; animation:marquee 128s linear infinite; }
   .latest.paused .latest-track{ animation-play-state:paused; }
   @media (hover:hover){ .latest:hover .latest-track{ animation-play-state:paused; } }
   .latest ul{ display:flex; gap:1.25rem; padding-right:1.25rem; }
@@ -522,7 +521,7 @@
   .latest li b{ font-family:var(--font-display); font-weight:600; font-size:1.2rem; letter-spacing:-.02em; } .latest li span{ font-size:.85rem; color:var(--dim); }
   .results-cols{ display:grid; gap:3.5rem; margin-top:4.5rem; } .results-cols > div{ min-width:0; }
   .results-cols h3{ font-size:clamp(1.4rem,2.6vw,1.8rem); margin-bottom:1.25rem; }
-  @media (min-width:900px){ .results-cols{ grid-template-columns:1fr 1fr; gap:2.5rem; } .results-cols .shopify-slide img{ height:clamp(16rem,30vw,25rem); } }
+  @media (min-width:900px){ .results-cols{ grid-template-columns:.7fr 1.3fr; gap:4rem; align-items:center; } }
   @media (prefers-reduced-motion:reduce){ .latest{ overflow-x:auto; } .latest-track{ animation:none; } .latest ul[aria-hidden], #latest-toggle{ display:none; } }
 
   /* ---------- Hero numbers ---------- */
@@ -662,8 +661,8 @@
           <span class="magnetic" data-cursor="link"><a href="#work" class="btn btn-outline" style="padding:1rem 2rem;">See Results</a></span>
         </div>
         <div class="hero-proof" aria-label="Our numbers">
-          <div class="proof-item"><div class="proof-num"><span class="cur">EGP</span>40<span class="x">M+</span></div><p class="proof-label">Sales generated</p></div>
-          <div class="proof-item"><div class="proof-num">8<span class="x">&times;</span></div><p class="proof-label">Average ROAS</p></div>
+          <div class="proof-item"><div class="proof-num"><span class="cur">EGP</span>50<span class="x">M+</span></div><p class="proof-label">Sales generated</p></div>
+          <div class="proof-item"><div class="proof-num">8.5<span class="x">&times;</span></div><p class="proof-label">Average ROAS</p></div>
           <div class="proof-item"><div class="proof-num">100<span class="x">+</span></div><p class="proof-label">Brands</p></div>
           <div class="proof-item"><div class="proof-num">300<span class="x">%+</span></div><p class="proof-label">Avg. growth</p></div>
         </div>
@@ -714,7 +713,7 @@
 
   <section id="work">
     <div class="container section-pad">
-      <p class="eyebrow reveal" style="margin-bottom:1rem;">Latest results &middot; Nov&ndash;Dec 2026</p>
+      <p class="eyebrow reveal" style="margin-bottom:1rem;">Shopify results &middot; newest first</p>
       <div class="latest-head">
         <h2 class="h-display balance reveal">EGP 10M+ in sales in the last 30 days.</h2>
         <button class="btn btn-outline" id="latest-toggle" data-cursor="link">Pause</button>
@@ -729,6 +728,13 @@
             <li><img src="/img/new/5.jpg" width="1179" height="1006" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 325.9K in sales, 1 day, 126 orders"><p><b>EGP 325.9K</b><span>1 day &middot; 126 orders</span></p></li>
             <li><img src="/img/new/2.jpg" width="1179" height="1023" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 309,456 in sales, 1 day, 91 orders"><p><b>EGP 309,456</b><span>1 day &middot; 91 orders</span></p></li>
             <li><img src="/img/new/1.jpg" width="1179" height="1011" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 133,290 in sales, 27 Nov, 5 PM–midnight, 34 orders"><p><b>EGP 133,290</b><span>27 Nov, 5 PM–midnight &middot; 34 orders</span></p></li>
+            <li><img src="/img/shopify-3.jpg" width="900" height="752" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 751,405 in sales, 23 Aug–23 Sep, 506 orders"><p><b>EGP 751,405</b><span>23 Aug–23 Sep &middot; 506 orders</span></p></li>
+            <li><img src="/img/shopify-2.jpg" width="900" height="741" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 1M in sales, 1 Jul–20 Aug, 1,270 orders"><p><b>EGP 1M</b><span>1 Jul–20 Aug &middot; 1,270 orders</span></p></li>
+            <li><img src="/img/shopify-7.jpg" width="640" height="546" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 422,450 in sales, 1 Jul–13 Aug, 444 orders"><p><b>EGP 422,450</b><span>1 Jul–13 Aug &middot; 444 orders</span></p></li>
+            <li><img src="/img/shopify-1.jpg" width="640" height="563" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 1.1M in sales, 1 Jun–31 Jul, 1,285 orders"><p><b>EGP 1.1M</b><span>1 Jun–31 Jul &middot; 1,285 orders</span></p></li>
+            <li><img src="/img/shopify-5.jpg" width="640" height="550" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 863,463 in sales, July, 1,062 orders"><p><b>EGP 863,463</b><span>July &middot; 1,062 orders</span></p></li>
+            <li><img src="/img/shopify-4.jpg" width="640" height="561" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 1.1M in sales, 1 May–31 Jul, 2,585 orders"><p><b>EGP 1.1M</b><span>1 May–31 Jul &middot; 2,585 orders</span></p></li>
+            <li><img src="/img/shopify-6.jpg" width="640" height="554" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 931,160 in sales, 1 Mar–31 May, 298 orders"><p><b>EGP 931,160</b><span>1 Mar–31 May &middot; 298 orders</span></p></li>
           </ul>
           <ul aria-hidden="true">
             <li><img src="/img/new/7.jpg" width="1179" height="1018" loading="lazy" decoding="async" alt=""><p><b>EGP 2.14M</b><span>30 days &middot; 1,295 orders</span></p></li>
@@ -738,12 +744,24 @@
             <li><img src="/img/new/5.jpg" width="1179" height="1006" loading="lazy" decoding="async" alt=""><p><b>EGP 325.9K</b><span>1 day &middot; 126 orders</span></p></li>
             <li><img src="/img/new/2.jpg" width="1179" height="1023" loading="lazy" decoding="async" alt=""><p><b>EGP 309,456</b><span>1 day &middot; 91 orders</span></p></li>
             <li><img src="/img/new/1.jpg" width="1179" height="1011" loading="lazy" decoding="async" alt=""><p><b>EGP 133,290</b><span>27 Nov, 5 PM–midnight &middot; 34 orders</span></p></li>
+            <li><img src="/img/shopify-3.jpg" width="900" height="752" loading="lazy" decoding="async" alt=""><p><b>EGP 751,405</b><span>23 Aug–23 Sep &middot; 506 orders</span></p></li>
+            <li><img src="/img/shopify-2.jpg" width="900" height="741" loading="lazy" decoding="async" alt=""><p><b>EGP 1M</b><span>1 Jul–20 Aug &middot; 1,270 orders</span></p></li>
+            <li><img src="/img/shopify-7.jpg" width="640" height="546" loading="lazy" decoding="async" alt=""><p><b>EGP 422,450</b><span>1 Jul–13 Aug &middot; 444 orders</span></p></li>
+            <li><img src="/img/shopify-1.jpg" width="640" height="563" loading="lazy" decoding="async" alt=""><p><b>EGP 1.1M</b><span>1 Jun–31 Jul &middot; 1,285 orders</span></p></li>
+            <li><img src="/img/shopify-5.jpg" width="640" height="550" loading="lazy" decoding="async" alt=""><p><b>EGP 863,463</b><span>July &middot; 1,062 orders</span></p></li>
+            <li><img src="/img/shopify-4.jpg" width="640" height="561" loading="lazy" decoding="async" alt=""><p><b>EGP 1.1M</b><span>1 May–31 Jul &middot; 2,585 orders</span></p></li>
+            <li><img src="/img/shopify-6.jpg" width="640" height="554" loading="lazy" decoding="async" alt=""><p><b>EGP 931,160</b><span>1 Mar–31 May &middot; 298 orders</span></p></li>
           </ul>
         </div>
       </div>
       <div class="results-cols">
         <div>
           <h3 class="h-display reveal">Inside Ads Manager</h3>
+      <p class="reveal" style="color:var(--dim); max-width:38rem; margin-top:1.5rem;">Average <strong style="color:var(--paper);">300%+ growth</strong> in the months after brands start working with us — across industries from cleaning and fashion to silver jewelry and skincare.</p>
+
+      <span class="magnetic reveal" data-cursor="link" style="margin-top:2rem;"><a href="#apply" class="btn btn-primary lg">Get results like these</a></span>
+        </div>
+        <div>
       <div class="ads-carousel reveal">
         <div class="shopify-wrap" id="ads-wrap">
         <div class="shopify-slide active">
@@ -774,57 +792,14 @@
         </div>
       </div>
         </div>
-        <div>
-          <h3 class="h-display reveal">More Shopify stores</h3>
-      <div class="shopify-carousel reveal">
-        <div class="shopify-wrap" id="shopify-wrap">
-          <div class="shopify-slide active">
-            <img src="/img/shopify-1.jpg" alt="Shopify analytics dashboard showing sales growth" loading="lazy">
-            <p class="shopify-caption">Shopify — +15.1K% sales, +21.3K% orders</p>
-          </div>
-          <div class="shopify-slide">
-            <img src="/img/shopify-2.jpg" alt="Shopify dashboard — +391% sales, +455% orders" loading="lazy">
-            <p class="shopify-caption">Shopify — +391% sales, +455% orders</p>
-          </div>
-          <div class="shopify-slide">
-            <img src="/img/shopify-3.jpg" alt="Shopify dashboard — +18.2K% sales, +12.6K% orders" loading="lazy">
-            <p class="shopify-caption">Shopify — +18.2K% sales, +12.6K% orders</p>
-          </div>
-          <div class="shopify-slide">
-            <img src="/img/shopify-4.jpg" alt="Shopify analytics dashboard showing sales growth" loading="lazy">
-            <p class="shopify-caption">Shopify — +376% sales, +334% orders</p>
-          </div>
-          <div class="shopify-slide">
-            <img src="/img/shopify-5.jpg" alt="Shopify analytics dashboard showing sales growth" loading="lazy">
-            <p class="shopify-caption">Shopify — +327% sales, +376% orders</p>
-          </div>
-          <div class="shopify-slide">
-            <img src="/img/shopify-6.jpg" alt="Shopify analytics dashboard showing sales growth" loading="lazy">
-            <p class="shopify-caption">Shopify — +213% sales, +122% orders</p>
-          </div>
-          <div class="shopify-slide">
-            <img src="/img/shopify-7.jpg" alt="Shopify analytics dashboard showing sales growth" loading="lazy">
-            <p class="shopify-caption">Shopify — Gross sales & orders</p>
-          </div>
-        </div>
-        <div class="testi-controls" style="margin-top:1.5rem;">
-          <button class="testi-arrow" data-cursor="link" id="shopify-prev" aria-label="Previous result">&larr;</button>
-          <div class="testi-dots" id="shopify-dots"></div>
-          <button class="testi-arrow" data-cursor="link" id="shopify-next" aria-label="Next result">&rarr;</button>
-        </div>
       </div>
-        </div>
-      </div>
-      <p class="reveal" style="color:var(--dim); max-width:38rem; margin-top:1.5rem;">Average <strong style="color:var(--paper);">300%+ growth</strong> in the months after brands start working with us — across industries from cleaning and fashion to silver jewelry and skincare.</p>
-
-      <span class="magnetic reveal" data-cursor="link" style="margin-top:2rem;"><a href="#apply" class="btn btn-primary lg">Get results like these</a></span>
     </div>
   </section>
 
   <section id="dashboard">
     <div class="container section-pad">
       <p class="eyebrow reveal" style="margin-bottom:1rem;">The numbers</p>
-      <h2 class="h-display balance reveal" style="font-size:clamp(1.875rem,4vw,3rem); max-width:44rem; margin-bottom:3rem;">EGP 40M+ in sales for our brands, at an average 8&times; ROAS.</h2>
+      <h2 class="h-display balance reveal" style="font-size:clamp(1.875rem,4vw,3rem); max-width:44rem; margin-bottom:3rem;">EGP 50M+ in sales for our brands, at an average 8.5&times; ROAS.</h2>
       <div class="dash-grid reveal" id="dash-grid">
         <div class="dash-card dash-main">
           <p class="dash-label">Sales generated &middot; <b>All time</b></p>
@@ -1210,8 +1185,8 @@
 
 
   /* ============ PERFORMANCE DASHBOARD ============ */
-  // All-time totals: EGP 40M+ sales from EGP 5M+ spend at an average 8x ROAS.
-  var dashStats = { roas:8, sales:40, spend:5, orders:34, cvr:3.1, creatives:1500 };
+  // All-time totals: EGP 50M+ sales from EGP 5M+ spend at an average 8.5x ROAS.
+  var dashStats = { roas:8.5, sales:50, spend:5, orders:34, cvr:3.1, creatives:1500 };
 
   // One bar per month for the last 12 months of sales (EGP millions) — part of the all-time total.
   var monthlySales = [1.6, 1.9, 2.1, 1.8, 2.4, 2.6, 2.3, 2.9, 3.1, 2.8, 3.4, 3.2];
@@ -1242,7 +1217,7 @@
     entries.forEach(function(entry){
       if (!entry.isIntersecting) return;
       dashGrid.classList.add('in');
-      countUp('dash-roas', dashStats.roas, function(v){ return Math.round(v); });
+      countUp('dash-roas', dashStats.roas, function(v){ return v.toFixed(1); });
       countUp('dash-sales', dashStats.sales, function(v){ return Math.round(v); });
       countUp('dash-spend', dashStats.spend, function(v){ return Math.round(v); });
       countUp('dash-orders', dashStats.orders, function(v){ return Math.round(v); });
@@ -1335,45 +1310,6 @@
   adsWrap.addEventListener('mouseenter', function(){ clearInterval(adsAutoplayTimer); });
   adsWrap.addEventListener('mouseleave', function(){ restartAdsAutoplay(); });
   startAdsAutoplay();
-
-  /* ============ SHOPIFY RESULTS CAROUSEL ============ */
-  var shopifyWrap = document.getElementById('shopify-wrap');
-  var shopifyDotsWrap = document.getElementById('shopify-dots');
-  var shopifySlides = shopifyWrap.querySelectorAll('.shopify-slide');
-  var shopifyIndex = 0;
-
-  shopifySlides.forEach(function(_, i){
-    var dot = document.createElement('button');
-    dot.className = 'testi-dot' + (i === 0 ? ' active' : '');
-    dot.setAttribute('data-cursor','link');
-    dot.setAttribute('aria-label', 'Go to result ' + (i+1));
-    dot.addEventListener('click', function(){ goToShopify(i); restartShopifyAutoplay(); });
-    shopifyDotsWrap.appendChild(dot);
-  });
-
-  function goToShopify(i){
-    var dots = shopifyDotsWrap.querySelectorAll('.testi-dot');
-    shopifySlides[shopifyIndex].classList.remove('active');
-    dots[shopifyIndex].classList.remove('active');
-    shopifyIndex = (i + shopifySlides.length) % shopifySlides.length;
-    shopifySlides[shopifyIndex].classList.add('active');
-    dots[shopifyIndex].classList.add('active');
-  }
-
-  document.getElementById('shopify-prev').addEventListener('click', function(){ goToShopify(shopifyIndex - 1); restartShopifyAutoplay(); });
-  document.getElementById('shopify-next').addEventListener('click', function(){ goToShopify(shopifyIndex + 1); restartShopifyAutoplay(); });
-
-  var shopifyAutoplayTimer = null;
-  function startShopifyAutoplay(){
-    shopifyAutoplayTimer = setInterval(function(){ goToShopify(shopifyIndex + 1); }, 4000);
-  }
-  function restartShopifyAutoplay(){
-    clearInterval(shopifyAutoplayTimer);
-    startShopifyAutoplay();
-  }
-  shopifyWrap.addEventListener('mouseenter', function(){ clearInterval(shopifyAutoplayTimer); });
-  shopifyWrap.addEventListener('mouseleave', function(){ restartShopifyAutoplay(); });
-  startShopifyAutoplay();
 
   /* ============ APPLY FORM -> NTFY ============ */
 
