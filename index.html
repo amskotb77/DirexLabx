@@ -1373,7 +1373,6 @@
   startShopifyAutoplay();
 
   /* ============ APPLY FORM -> NTFY ============ */
-  var NTFY_URL = "https://ntfy.sh/direx";
 
   var applyForm = document.getElementById('apply-form');
   var applyStatus = document.getElementById('apply-status');
@@ -1409,15 +1408,14 @@
     applyStatus.textContent = "";
     applyStatus.className = 'apply-status';
 
-    // Title/priority/tags are passed as query params (not headers) so this stays a
-    // CORS "simple request" — no preflight OPTIONS call, which is what was getting
-    // blocked by ad-blockers / some networks and causing false failures.
+    // Our own server passes this on to the phone (api/notify.js): ntfy.sh doesn't
+    // accept messages sent straight from a web page.
     var ntfyTitle = 'New Direx Lab Application - ' + (data.businessName || data.fullName);
-    var ntfyUrl = NTFY_URL + '?title=' + encodeURIComponent(ntfyTitle) + '&priority=high&tags=tada';
 
-    fetch(ntfyUrl, {
+    fetch('/api/notify', {
       method: 'POST',
-      body: msg
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: ntfyTitle, message: msg })
     }).then(function(res){
       if (!res.ok) throw new Error('ntfy request failed');
       applyStatus.textContent = "Thanks — we'll be in touch on WhatsApp within 24 hours.";
