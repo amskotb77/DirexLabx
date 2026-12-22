@@ -466,7 +466,7 @@
     display:grid; grid-template-columns:repeat(2,1fr); gap:2rem 1rem; position:relative;
   }
   @media (min-width:640px){ .process-steps{ grid-template-columns:repeat(3,1fr); } }
-  @media (min-width:768px){ .process-steps{ grid-template-columns:repeat(6,1fr); } }
+  @media (min-width:768px){ .process-steps{ grid-template-columns:repeat(5,1fr); } }
   .process-step{ display:flex; flex-direction:column; align-items:flex-start; text-align:left; }
   @media (min-width:768px){ .process-step{ align-items:center; text-align:center; } }
   .process-step .dot{
@@ -984,12 +984,11 @@
   ];
 
   var process = [
-    { number:"01", title:"Discovery", description:"We audit the account, the offer, and the numbers behind both before proposing anything." },
-    { number:"02", title:"Strategy", description:"A growth plan built on your margin structure, category, and current stage — not a generic playbook." },
-    { number:"03", title:"Creative", description:"Angles, hooks, and assets built to test specific hypotheses, not just fill a content calendar." },
-    { number:"04", title:"Launch", description:"Structured rollout across acquisition and retention, instrumented from day one." },
-    { number:"05", title:"Optimization", description:"Weekly reviews against a defined model — kill what's losing, double down on what's working." },
-    { number:"06", title:"Scale", description:"Spend increases as the system proves it, with margin protected at every stage." }
+    { number:"01", title:"Audit", description:"We go through your ad account, store and offer, and the numbers behind them, to find what is holding sales back." },
+    { number:"02", title:"Solve problems", description:"We fix what the audit found first, so new ad spend doesn't go into a leaking store or a weak offer." },
+    { number:"03", title:"Creative strategy", description:"We plan the angles, hooks and ads around your product and customer, and each one tests a clear idea." },
+    { number:"04", title:"Launch", description:"Campaigns go live with tracking in place, so we can see what is working from day one." },
+    { number:"05", title:"Scale", description:"We cut what loses, put more budget behind what wins, and protect your margin as spend grows." }
   ];
 
   document.getElementById('copyright').textContent = '\u00A9 ' + new Date().getFullYear() + ' Direx Lab. All rights reserved.';
@@ -1182,7 +1181,7 @@
       el.addEventListener('click', function(){ activeStep = i; renderProcess(); });
       processSteps.appendChild(el);
     });
-    trackProgress.style.width = (activeStep / (process.length - 1) * 100) + '%';
+    trackProgress.style.width = ((activeStep + .5) / process.length * 100) + '%';
     processDetail.innerHTML = '<h3 class="h-display">' + process[activeStep].title + '</h3><p>' + process[activeStep].description + '</p>';
   }
   renderProcess();
