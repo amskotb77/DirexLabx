@@ -504,7 +504,8 @@
   .latest-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem 2rem; margin-bottom:2rem; }
   .latest-head h2{ font-size:clamp(2.1rem,5.5vw,4rem); max-width:46rem; }
   .latest{ overflow:hidden; margin-inline:calc(50% - 50vw); }
-  .latest-track{ display:flex; width:max-content; animation:marquee 55s linear infinite; }
+  .latest-track{ display:flex; width:max-content; animation:marquee 55s linear infinite paused; }
+  .latest.started .latest-track{ animation-play-state:running; }
   .latest.paused .latest-track{ animation-play-state:paused; }
   @media (hover:hover){ .latest:hover .latest-track{ animation-play-state:paused; } }
   .latest ul{ display:flex; gap:1.25rem; padding-right:1.25rem; }
@@ -717,16 +718,16 @@
 
   <section id="work">
     <div class="container section-pad">
-      <p class="eyebrow reveal" style="margin-bottom:1rem;">Shopify results &middot; newest first</p>
+      <p class="eyebrow reveal" style="margin-bottom:1rem;">Latest Shopify results</p>
       <div class="latest-head">
         <h2 class="h-display balance reveal">EGP 10M+ in sales in the last 30 days.</h2>
       </div>
       <div class="latest" id="latest">
         <div class="latest-track">
           <ul id="latest-list">
+            <li><img src="/img/new/4.jpg" width="1179" height="1000" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 514,646 in sales, 27–28 Nov, 144 orders"><p><b>EGP 514,646</b><span>27–28 Nov &middot; 144 orders</span></p></li>
             <li><img src="/img/new/7.jpg" width="1179" height="1018" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 2.14M in sales, 30 days, 1,295 orders"><p><b>EGP 2.14M</b><span>30 days &middot; 1,295 orders</span></p></li>
             <li><img src="/img/new/6.jpg" width="1179" height="1005" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 859.4K in sales, 7 days, 534 orders"><p><b>EGP 859.4K</b><span>7 days &middot; 534 orders</span></p></li>
-            <li><img src="/img/new/4.jpg" width="1179" height="1000" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 514,646 in sales, 27–28 Nov, 144 orders"><p><b>EGP 514,646</b><span>27–28 Nov &middot; 144 orders</span></p></li>
             <li><img src="/img/new/3.jpg" width="1179" height="999" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 326,396 in sales, 28 Nov, 90 orders"><p><b>EGP 326,396</b><span>28 Nov &middot; 90 orders</span></p></li>
             <li><img src="/img/new/5.jpg" width="1179" height="1006" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 325.9K in sales, 1 day, 126 orders"><p><b>EGP 325.9K</b><span>1 day &middot; 126 orders</span></p></li>
             <li><img src="/img/new/2.jpg" width="1179" height="1023" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 309,456 in sales, 1 day, 91 orders"><p><b>EGP 309,456</b><span>1 day &middot; 91 orders</span></p></li>
@@ -740,9 +741,9 @@
             <li class="more"><img src="/img/shopify-6.jpg" width="640" height="554" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 931,160 in sales, 1 Mar–31 May, 298 orders"><p><b>EGP 931,160</b><span>1 Mar–31 May &middot; 298 orders</span></p></li>
           </ul>
           <ul aria-hidden="true">
+            <li><img src="/img/new/4.jpg" width="1179" height="1000" loading="lazy" decoding="async" alt=""><p><b>EGP 514,646</b><span>27–28 Nov &middot; 144 orders</span></p></li>
             <li><img src="/img/new/7.jpg" width="1179" height="1018" loading="lazy" decoding="async" alt=""><p><b>EGP 2.14M</b><span>30 days &middot; 1,295 orders</span></p></li>
             <li><img src="/img/new/6.jpg" width="1179" height="1005" loading="lazy" decoding="async" alt=""><p><b>EGP 859.4K</b><span>7 days &middot; 534 orders</span></p></li>
-            <li><img src="/img/new/4.jpg" width="1179" height="1000" loading="lazy" decoding="async" alt=""><p><b>EGP 514,646</b><span>27–28 Nov &middot; 144 orders</span></p></li>
             <li><img src="/img/new/3.jpg" width="1179" height="999" loading="lazy" decoding="async" alt=""><p><b>EGP 326,396</b><span>28 Nov &middot; 90 orders</span></p></li>
             <li><img src="/img/new/5.jpg" width="1179" height="1006" loading="lazy" decoding="async" alt=""><p><b>EGP 325.9K</b><span>1 day &middot; 126 orders</span></p></li>
             <li><img src="/img/new/2.jpg" width="1179" height="1023" loading="lazy" decoding="async" alt=""><p><b>EGP 309,456</b><span>1 day &middot; 91 orders</span></p></li>
@@ -1047,6 +1048,13 @@
     this.textContent = document.getElementById('latest').classList.toggle('paused') ? 'Play' : 'Pause';
   });
 
+  // It waits for the visitor, so everyone sees it from the first result.
+  var latestObserver = new IntersectionObserver(function(entries){
+    if (!entries[0].isIntersecting) return;
+    entries[0].target.classList.add('started');
+    latestObserver.disconnect();
+  }, { threshold:0.5 });
+  latestObserver.observe(document.getElementById('latest'));
   document.getElementById('latest-more').addEventListener('click', function(){
     var open = document.getElementById('latest').classList.toggle('grid');
     this.textContent = open ? 'Show less' : 'Show more';
