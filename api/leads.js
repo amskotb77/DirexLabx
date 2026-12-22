@@ -69,7 +69,7 @@ ${wrong ? '<p class="warn" role="alert">كلمة السر غلط.</p>' : ''}<but
     const when = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Africa/Cairo' });
     const cards = leads.map((l) => {
       const n = whatsapp(l.message);
-      return `<article><div class="top"><span class="tag ${l.type === 'consultation' ? 'consultation' : ''}">${l.type === 'consultation' ? 'استشارة' : 'طلب شغل'}</span><time>${esc(when.format(l.at))}</time>${l.notified ? '' : '<span class="warn">الإشعار ما وصلش لموبايلك</span>'}</div><pre>${esc(l.message)}</pre>${n ? `<a class="btn wa" href="https://wa.me/${n}" target="_blank" rel="noreferrer">كلمه واتساب</a>` : ''}</article>`;
+      return `<article><div class="top"><span class="tag ${l.type === 'consultation' ? 'consultation' : ''}">${l.type === 'consultation' ? 'استشارة' : 'طلب شغل'}</span><time>${esc(when.format(l.at))}</time>${l.notified ? '' : '<span class="warn">الإشعار ما وصلش لموبايلك</span>'}${l.inSheet === false ? '<span class="warn">ما نزلش في الشيت</span>' : ''}</div><pre>${esc(l.message)}</pre>${n ? `<a class="btn wa" href="https://wa.me/${n}" target="_blank" rel="noreferrer">كلمه واتساب</a>` : ''}</article>`;
     }).join('');
     return res.status(200).send(shell(`<h1>الطلبات</h1>${cards || '<p class="muted">لسه مفيش طلبات. أي طلب جديد هيظهر هنا.</p>'}${page.hasMore ? `<a class="btn" href="/leads?after=${encodeURIComponent(page.cursor)}">الطلبات الأقدم</a>` : ''}`));
   } catch (err) {
