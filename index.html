@@ -584,6 +584,9 @@
   .apply-status{ font-size:.875rem; color:var(--dim); min-height:1.25em; }
   .apply-status.ok{ color:var(--accent-2); }
   .apply-status.err{ color:#f87171; }
+  .wa-next{ display:flex; width:fit-content; align-items:center; min-height:44px; margin-top:.9rem; padding:.6rem 1.4rem; border-radius:99px; background:#25D366; color:#06210F !important; font-size:.95rem; font-weight:600; text-decoration:none; }
+  .wa-next:hover{ background:#3BE07A; }
+  .wa-next:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
   #apply-submit:disabled{ opacity:.6; cursor:not-allowed; }
 
   /* ---------- Footer ---------- */
@@ -1420,6 +1423,14 @@
       if (!res.ok) throw new Error('ntfy request failed');
       applyStatus.textContent = "Thanks — we'll be in touch on WhatsApp within 24 hours.";
       applyStatus.className = 'apply-status ok';
+      // The request is already in. This only opens the chat, with the answers written out.
+      var waNext = document.createElement('a');
+      waNext.className = 'wa-next';
+      waNext.href = 'https://wa.me/201016981866?text=' + encodeURIComponent('Hi Direx Lab! I just sent my application:\n\n' + msg);
+      waNext.target = '_blank';
+      waNext.rel = 'noreferrer';
+      waNext.textContent = 'Continue on WhatsApp';
+      applyStatus.appendChild(waNext);
       applyForm.reset();
     }).catch(function(err){
       console.error('ntfy publish failed:', err);
