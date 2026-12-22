@@ -14,16 +14,19 @@ module.exports = async function handler(req, res) {
   }
 
   const query = new URLSearchParams({ title: title.slice(0, 200), priority: 'high', tags: 'tada' });
-  try {
-    const r = await fetch(`https://ntfy.sh/${process.env.NTFY_TOPIC}?${query}`, {
-      method: 'POST',
-      body: message,
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!r.ok) throw new Error(`ntfy ${r.status} ${(await r.text()).slice(0, 200)}`);
-    return res.status(200).json({ ok: true });
-  } catch (err) {
-    console.error('notify failed:', err.message);
-    return res.status(502).json({ ok: false });
+  // Two tries, so one hiccup at ntfy.sh doesn't lose the notification.
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const r = await fetch(`https://ntfy.sh/${process.env.NTFY_TOPIC}?${query}`, {
+        method: 'POST',
+        body: message,
+        signal: AbortSignal.timeout(4000),
+      });
+      if (!r.ok) throw new Error(`ntfy ${r.status} ${(await r.text()).slice(0, 200)}`);
+      return res.status(200).json({ ok: true });
+    } catch (err) {
+      console.error(`notify failed (try ${attempt}):`, err.message);
+    }
   }
+  return res.status(502).json({ ok: false });
 };

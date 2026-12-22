@@ -1364,7 +1364,7 @@
 
     sending.then(function(res){
       if (!res.ok) throw new Error('ntfy request failed');
-      applyStatus.textContent = "We got your application. Press send in WhatsApp to start the chat.";
+      applyStatus.textContent = "Done, we got your application. We'll reply within 24 hours. Want a faster reply? Message us on WhatsApp too.";
       applyStatus.className = 'apply-status ok';
       applyStatus.appendChild(waButton(waLink));
       applyForm.reset();
