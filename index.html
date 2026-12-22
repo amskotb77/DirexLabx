@@ -511,7 +511,7 @@
   .latest-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem 2rem; margin-bottom:2rem; }
   .latest-head h2{ font-size:clamp(2.1rem,5.5vw,4rem); max-width:46rem; }
   .latest{ overflow:hidden; margin-inline:calc(50% - 50vw); }
-  .latest-track{ display:flex; width:max-content; animation:marquee 128s linear infinite; }
+  .latest-track{ display:flex; width:max-content; animation:marquee 55s linear infinite; }
   .latest.paused .latest-track{ animation-play-state:paused; }
   @media (hover:hover){ .latest:hover .latest-track{ animation-play-state:paused; } }
   .latest ul{ display:flex; gap:1.25rem; padding-right:1.25rem; }
@@ -519,6 +519,17 @@
   .latest img{ display:block; width:100%; aspect-ratio:1179/1010; height:auto; object-fit:contain; }
   .latest li p{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.15rem 1rem; padding:.9rem 1.2rem 1rem; border-top:1px solid var(--line); background:var(--ink-2); }
   .latest li b{ font-family:var(--font-display); font-weight:600; font-size:1.2rem; letter-spacing:-.02em; } .latest li span{ font-size:.85rem; color:var(--dim); }
+  @media (min-width:2200px){ .latest li{ width:34rem; } }
+  .latest .more{ display:none; }
+  .latest-actions{ display:flex; justify-content:center; gap:.75rem; margin-top:2rem; }
+  /* "Show more" turns the slider into a grid of every result */
+  .latest.grid{ overflow:visible; margin-inline:0; }
+  .latest.grid .latest-track{ display:block; width:auto; animation:none; }
+  .latest.grid ul{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(20rem,100%),1fr)); padding-right:0; }
+  .latest.grid li, .latest.grid .more{ display:block; width:auto; }
+  .latest.grid ul[aria-hidden]{ display:none; }
+  .latest.grid ~ .latest-actions #latest-toggle{ display:none; }
+  .latest-actions .btn:focus-visible{ border-radius:999px; }
   .results-cols{ display:grid; gap:3.5rem; margin-top:4.5rem; } .results-cols > div{ min-width:0; }
   .results-cols h3{ font-size:clamp(1.4rem,2.6vw,1.8rem); margin-bottom:1.25rem; }
   @media (min-width:900px){ .results-cols{ grid-template-columns:.7fr 1.3fr; gap:4rem; align-items:center; } }
@@ -716,25 +727,24 @@
       <p class="eyebrow reveal" style="margin-bottom:1rem;">Shopify results &middot; newest first</p>
       <div class="latest-head">
         <h2 class="h-display balance reveal">EGP 10M+ in sales in the last 30 days.</h2>
-        <button class="btn btn-outline" id="latest-toggle" data-cursor="link">Pause</button>
       </div>
       <div class="latest" id="latest">
         <div class="latest-track">
-          <ul>
+          <ul id="latest-list">
             <li><img src="/img/new/7.jpg" width="1179" height="1018" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 2.14M in sales, 30 days, 1,295 orders"><p><b>EGP 2.14M</b><span>30 days &middot; 1,295 orders</span></p></li>
             <li><img src="/img/new/6.jpg" width="1179" height="1005" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 859.4K in sales, 7 days, 534 orders"><p><b>EGP 859.4K</b><span>7 days &middot; 534 orders</span></p></li>
             <li><img src="/img/new/4.jpg" width="1179" height="1000" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 514,646 in sales, 27–28 Nov, 144 orders"><p><b>EGP 514,646</b><span>27–28 Nov &middot; 144 orders</span></p></li>
             <li><img src="/img/new/3.jpg" width="1179" height="999" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 326,396 in sales, 28 Nov, 90 orders"><p><b>EGP 326,396</b><span>28 Nov &middot; 90 orders</span></p></li>
             <li><img src="/img/new/5.jpg" width="1179" height="1006" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 325.9K in sales, 1 day, 126 orders"><p><b>EGP 325.9K</b><span>1 day &middot; 126 orders</span></p></li>
             <li><img src="/img/new/2.jpg" width="1179" height="1023" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 309,456 in sales, 1 day, 91 orders"><p><b>EGP 309,456</b><span>1 day &middot; 91 orders</span></p></li>
-            <li><img src="/img/new/1.jpg" width="1179" height="1011" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 133,290 in sales, 27 Nov, 5 PM–midnight, 34 orders"><p><b>EGP 133,290</b><span>27 Nov, 5 PM–midnight &middot; 34 orders</span></p></li>
-            <li><img src="/img/shopify-3.jpg" width="900" height="752" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 751,405 in sales, 23 Aug–23 Sep, 506 orders"><p><b>EGP 751,405</b><span>23 Aug–23 Sep &middot; 506 orders</span></p></li>
-            <li><img src="/img/shopify-2.jpg" width="900" height="741" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 1M in sales, 1 Jul–20 Aug, 1,270 orders"><p><b>EGP 1M</b><span>1 Jul–20 Aug &middot; 1,270 orders</span></p></li>
-            <li><img src="/img/shopify-7.jpg" width="640" height="546" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 422,450 in sales, 1 Jul–13 Aug, 444 orders"><p><b>EGP 422,450</b><span>1 Jul–13 Aug &middot; 444 orders</span></p></li>
-            <li><img src="/img/shopify-1.jpg" width="640" height="563" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 1.1M in sales, 1 Jun–31 Jul, 1,285 orders"><p><b>EGP 1.1M</b><span>1 Jun–31 Jul &middot; 1,285 orders</span></p></li>
-            <li><img src="/img/shopify-5.jpg" width="640" height="550" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 863,463 in sales, July, 1,062 orders"><p><b>EGP 863,463</b><span>July &middot; 1,062 orders</span></p></li>
-            <li><img src="/img/shopify-4.jpg" width="640" height="561" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 1.1M in sales, 1 May–31 Jul, 2,585 orders"><p><b>EGP 1.1M</b><span>1 May–31 Jul &middot; 2,585 orders</span></p></li>
-            <li><img src="/img/shopify-6.jpg" width="640" height="554" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 931,160 in sales, 1 Mar–31 May, 298 orders"><p><b>EGP 931,160</b><span>1 Mar–31 May &middot; 298 orders</span></p></li>
+            <li class="more"><img src="/img/new/1.jpg" width="1179" height="1011" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 133,290 in sales, 27 Nov, 5 PM–midnight, 34 orders"><p><b>EGP 133,290</b><span>27 Nov, 5 PM–midnight &middot; 34 orders</span></p></li>
+            <li class="more"><img src="/img/shopify-3.jpg" width="900" height="752" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 751,405 in sales, 23 Aug–23 Sep, 506 orders"><p><b>EGP 751,405</b><span>23 Aug–23 Sep &middot; 506 orders</span></p></li>
+            <li class="more"><img src="/img/shopify-2.jpg" width="900" height="741" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 1M in sales, 1 Jul–20 Aug, 1,270 orders"><p><b>EGP 1M</b><span>1 Jul–20 Aug &middot; 1,270 orders</span></p></li>
+            <li class="more"><img src="/img/shopify-7.jpg" width="640" height="546" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 422,450 in sales, 1 Jul–13 Aug, 444 orders"><p><b>EGP 422,450</b><span>1 Jul–13 Aug &middot; 444 orders</span></p></li>
+            <li class="more"><img src="/img/shopify-1.jpg" width="640" height="563" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 1.1M in sales, 1 Jun–31 Jul, 1,285 orders"><p><b>EGP 1.1M</b><span>1 Jun–31 Jul &middot; 1,285 orders</span></p></li>
+            <li class="more"><img src="/img/shopify-5.jpg" width="640" height="550" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 863,463 in sales, July, 1,062 orders"><p><b>EGP 863,463</b><span>July &middot; 1,062 orders</span></p></li>
+            <li class="more"><img src="/img/shopify-4.jpg" width="640" height="561" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 1.1M in sales, 1 May–31 Jul, 2,585 orders"><p><b>EGP 1.1M</b><span>1 May–31 Jul &middot; 2,585 orders</span></p></li>
+            <li class="more"><img src="/img/shopify-6.jpg" width="640" height="554" loading="lazy" decoding="async" alt="Shopify dashboard: EGP 931,160 in sales, 1 Mar–31 May, 298 orders"><p><b>EGP 931,160</b><span>1 Mar–31 May &middot; 298 orders</span></p></li>
           </ul>
           <ul aria-hidden="true">
             <li><img src="/img/new/7.jpg" width="1179" height="1018" loading="lazy" decoding="async" alt=""><p><b>EGP 2.14M</b><span>30 days &middot; 1,295 orders</span></p></li>
@@ -743,16 +753,12 @@
             <li><img src="/img/new/3.jpg" width="1179" height="999" loading="lazy" decoding="async" alt=""><p><b>EGP 326,396</b><span>28 Nov &middot; 90 orders</span></p></li>
             <li><img src="/img/new/5.jpg" width="1179" height="1006" loading="lazy" decoding="async" alt=""><p><b>EGP 325.9K</b><span>1 day &middot; 126 orders</span></p></li>
             <li><img src="/img/new/2.jpg" width="1179" height="1023" loading="lazy" decoding="async" alt=""><p><b>EGP 309,456</b><span>1 day &middot; 91 orders</span></p></li>
-            <li><img src="/img/new/1.jpg" width="1179" height="1011" loading="lazy" decoding="async" alt=""><p><b>EGP 133,290</b><span>27 Nov, 5 PM–midnight &middot; 34 orders</span></p></li>
-            <li><img src="/img/shopify-3.jpg" width="900" height="752" loading="lazy" decoding="async" alt=""><p><b>EGP 751,405</b><span>23 Aug–23 Sep &middot; 506 orders</span></p></li>
-            <li><img src="/img/shopify-2.jpg" width="900" height="741" loading="lazy" decoding="async" alt=""><p><b>EGP 1M</b><span>1 Jul–20 Aug &middot; 1,270 orders</span></p></li>
-            <li><img src="/img/shopify-7.jpg" width="640" height="546" loading="lazy" decoding="async" alt=""><p><b>EGP 422,450</b><span>1 Jul–13 Aug &middot; 444 orders</span></p></li>
-            <li><img src="/img/shopify-1.jpg" width="640" height="563" loading="lazy" decoding="async" alt=""><p><b>EGP 1.1M</b><span>1 Jun–31 Jul &middot; 1,285 orders</span></p></li>
-            <li><img src="/img/shopify-5.jpg" width="640" height="550" loading="lazy" decoding="async" alt=""><p><b>EGP 863,463</b><span>July &middot; 1,062 orders</span></p></li>
-            <li><img src="/img/shopify-4.jpg" width="640" height="561" loading="lazy" decoding="async" alt=""><p><b>EGP 1.1M</b><span>1 May–31 Jul &middot; 2,585 orders</span></p></li>
-            <li><img src="/img/shopify-6.jpg" width="640" height="554" loading="lazy" decoding="async" alt=""><p><b>EGP 931,160</b><span>1 Mar–31 May &middot; 298 orders</span></p></li>
           </ul>
         </div>
+      </div>
+      <div class="latest-actions">
+        <button class="btn btn-primary" id="latest-more" data-cursor="link" aria-expanded="false" aria-controls="latest-list">Show more</button>
+        <button class="btn btn-outline" id="latest-toggle" data-cursor="link">Pause</button>
       </div>
       <div class="results-cols">
         <div>
@@ -1049,6 +1055,13 @@
   /* ============ LATEST RESULTS SLIDER ============ */
   document.getElementById('latest-toggle').addEventListener('click', function(){
     this.textContent = document.getElementById('latest').classList.toggle('paused') ? 'Play' : 'Pause';
+  });
+
+  document.getElementById('latest-more').addEventListener('click', function(){
+    var open = document.getElementById('latest').classList.toggle('grid');
+    this.textContent = open ? 'Show less' : 'Show more';
+    this.setAttribute('aria-expanded', open);
+    if (!open) document.getElementById('work').scrollIntoView();
   });
 
   /* ============ HERO LOGO BUILD ANIMATION ============ */
