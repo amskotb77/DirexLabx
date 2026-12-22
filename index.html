@@ -716,7 +716,7 @@
     <div class="container section-pad">
       <p class="eyebrow reveal" style="margin-bottom:1rem;">Latest results &middot; Nov&ndash;Dec 2026</p>
       <div class="latest-head">
-        <h2 class="h-display balance reveal">EGP 2.14M in sales in 30 days.</h2>
+        <h2 class="h-display balance reveal">EGP 10M+ in sales in the last 30 days.</h2>
         <button class="btn btn-outline" id="latest-toggle" data-cursor="link">Pause</button>
       </div>
       <div class="latest" id="latest">
@@ -949,7 +949,7 @@
 
         <div class="form-footer">
           <span class="magnetic" data-cursor="link">
-            <button type="submit" class="btn btn-primary lg" id="apply-submit">Submit Application</button>
+            <button type="submit" class="btn btn-primary lg" id="apply-submit">Submit &amp; open WhatsApp</button>
           </span>
           <p id="apply-status" class="apply-status" role="status"></p>
         </div>
@@ -1381,6 +1381,15 @@
   var applyStatus = document.getElementById('apply-status');
   var applySubmit = document.getElementById('apply-submit');
 
+  function waButton(href){
+    var a = document.createElement('a');
+    a.className = 'wa-next';
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noreferrer';
+    a.textContent = 'Open WhatsApp';
+    return a;
+  }
   applyForm.addEventListener('submit', function(e){
     e.preventDefault();
 
@@ -1415,33 +1424,32 @@
     // accept messages sent straight from a web page.
     var ntfyTitle = 'New Direx Lab Application - ' + (data.businessName || data.fullName);
 
-    fetch('/api/notify', {
+    // One click does both: our server sends the notification, and WhatsApp opens with
+    // the answers written out. The tab has to open right here, inside the click, or
+    // browsers block it. keepalive lets the request finish if the page goes away.
+    var waLink = 'https://wa.me/201016981866?text=' + encodeURIComponent('Hi Direx Lab! I just sent my application:\n\n' + msg);
+    var sending = fetch('/api/notify', {
       method: 'POST',
+      keepalive: true,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ title: ntfyTitle, message: msg })
-    }).then(function(res){
+    });
+    window.open(waLink, '_blank', 'noopener');
+
+    sending.then(function(res){
       if (!res.ok) throw new Error('ntfy request failed');
-      applyStatus.textContent = "Thanks — we'll be in touch on WhatsApp within 24 hours.";
+      applyStatus.textContent = "We got your application. Press send in WhatsApp to start the chat.";
       applyStatus.className = 'apply-status ok';
-      // The request is already in. This only opens the chat, with the answers written out.
-      var waNext = document.createElement('a');
-      waNext.className = 'wa-next';
-      waNext.href = 'https://wa.me/201016981866?text=' + encodeURIComponent('Hi Direx Lab! I just sent my application:\n\n' + msg);
-      waNext.target = '_blank';
-      waNext.rel = 'noreferrer';
-      waNext.textContent = 'Continue on WhatsApp';
-      applyStatus.appendChild(waNext);
+      applyStatus.appendChild(waButton(waLink));
       applyForm.reset();
     }).catch(function(err){
       console.error('ntfy publish failed:', err);
-      var waText = "New application:\n" + msg;
-      var waLink = "https://wa.me/201016981866?text=" + encodeURIComponent(waText);
-      applyStatus.innerHTML = "Couldn't send the notification — but your answers are ready to send. " +
-        '<a href="' + waLink + '" target="_blank" rel="noreferrer" style="color:var(--accent); text-decoration:underline;">Tap here to send them on WhatsApp instead</a>.';
+      applyStatus.textContent = "One more step: press send in WhatsApp so your application reaches us.";
       applyStatus.className = 'apply-status err';
+      applyStatus.appendChild(waButton(waLink));
     }).finally(function(){
       applySubmit.disabled = false;
-      applySubmit.textContent = "Submit Application";
+      applySubmit.textContent = "Submit & open WhatsApp";
     });
   });
 
